@@ -18,6 +18,8 @@ Build the work in a ticket or spec. Do not write a plan doc. The ticket is the s
 
 Build only what the ticket decides. When the code needs a choice the ticket leaves open and a user or another system can see it (who may do it, what the user sees, an error code, a limit, a default, a data shape), do not pick one. Collect these choices, then ask them in one round of up to 4 with `AskUserQuestion`, following [the asking rules of the `grill` skill](../grill/references/asking.md). Choices nobody outside the code can see, such as names and helper structure, follow the nearest similar code and need no question.
 
+Keep working on every part that does not depend on an open answer. Report a minor side effect instead of stopping for it. Ask first when a step could cause serious harm the dev does not know about.
+
 ## One ticket: the test loop
 
 Work one acceptance criterion at a time:
@@ -48,7 +50,7 @@ Keep exploration notes outside the repo.
 ## Before you say done
 
 1. For a change a user can see, run the `verify` skill and drive the change in the real app.
-2. Run the `review` skill on the change. Fix what it finds.
+2. Run the `review` skill on the change. Treat its findings, and warnings from other agents, as things to check, not rules. Fix the ones that hold, and report the ones you rejected with the reason.
 3. Commit on the current branch, following the git rules in `AGENTS.md`.
 4. Move the ticket in the tracker the way the team closes work.
 
