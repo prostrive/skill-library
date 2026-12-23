@@ -23,7 +23,7 @@ Sort each ticket with [references/sorting.md](references/sorting.md). Prove stag
 
 | Lane | What happens |
 |---|---|
-| **Run** | Goes to staging, and is checked there |
+| **Run** | Goes to staging, and is checked there. Checks only a person can do go on the person list |
 | **Ask first** | Ask every open question now, then sort again |
 | **You merge** | Goes to a merge-ready PR. A person reads it and merges |
 | **Not ready** | Does not start. Say what is missing and who can supply it |
@@ -46,8 +46,9 @@ Order the tickets by their blocking links, then as the dev gave them. Take one t
 5. **Get it merge-ready.** Read [babysit](../babysit/SKILL.md) and follow "Drive one PR". A change a user can see needs a `Verify:` comment with `PASS` or `PASS+NOTES` on the current head.
 6. **Merge.** Run lane only: follow "Land" in babysit. Starting `/ship` is the dev's request to merge the tickets in this lane, and nothing else. For You merge, stop here and hand over the PR.
 7. **Staging.** Follow `docs/agents/deploy.md`. When it asks for a person's yes, ask with the list it wants shown. Tickets that merged together can share one deploy.
-8. **Check it on staging.** Follow "After the deploy" in [references/staging.md](references/staging.md) for every acceptance criterion, then post the test note on the ticket.
-9. **Close out.** Move the ticket the way `docs/agents/tracker.md` says. Remove the worktree.
+8. **Check it on staging.** Start a fresh subagent that did not build the change. Give it the ticket, the point list and [references/staging.md](references/staging.md), not your own findings. It follows "After the deploy" and returns pass, fail or not checked per point, with evidence. A fail goes back to step 2 once, then counts as a stop.
+9. **Hand over the person checks.** Put every point marked `person` on the list in [references/person-checks.md](references/person-checks.md).
+10. **Close out.** Move the ticket to the tester's status only when every point has passed, by the subagent or by a person. Until then it keeps its in-progress status. Follow `docs/agents/tracker.md` for the statuses and the test note. Remove the worktree.
 
 The project files win over this skill. Never deploy past staging. Never go around a required approval, a failing check or a "Never" line in `deploy.md`.
 
@@ -64,4 +65,4 @@ A stopped ticket does not stop the others, except after a failed deploy.
 
 ## Report
 
-One line per ticket: title and link, lane, how far it got (sorted, PR open, merged, live, checked on staging), and the proof for that, such as the `Verify:` comment, the deploy run or the test note. Then the criteria nobody checked, and what waits on the dev. Say "checked on staging" only for criteria you saw pass there.
+One line per ticket: title and link, lane, how far it got (sorted, PR open, merged, live, checked on staging), and the proof for that, such as the `Verify:` comment, the deploy run or the test note. Then the person list, the criteria nobody checked, and what waits on the dev. Say "checked on staging" only for criteria you saw pass there.
