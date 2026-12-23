@@ -45,11 +45,11 @@ A project extends the base with these files. Every one is optional.
 | `AGENTS.md` | all | The repo conventions, written by `setup-repo` |
 | `GLOSSARY.md` | all | Domain words and the words to avoid |
 | `docs/decision-records/` | `domain-modeling`, `why`, `review` | ADRs |
-| `docs/agents/tracker.md` | `spec`, `triage`, `implement`, `review` | Issue tracker, team, statuses, labels |
-| `docs/agents/verify.md` | `verify` | How to start the app, sign in, what an agent may do on staging, and the run schedule |
+| `docs/agents/tracker.md` | `spec`, `triage`, `implement`, `review`, `ship` | Issue tracker, team, statuses, labels |
+| `docs/agents/verify.md` | `verify`, `ship` | How to start the app, sign in, what an agent may do on staging, and the run schedule |
 | `features/` | `verify` | The feature map: one file per feature |
-| `docs/agents/review.md` | `review`, `pr` | Paths a person reads themselves, extra review checks, paths to skip |
-| `docs/agents/deploy.md` | `babysit` | Environments, deploy workflows, how to see a commit is live |
+| `docs/agents/review.md` | `review`, `pr`, `ship` | Paths a person reads themselves, extra review checks, paths to skip |
+| `docs/agents/deploy.md` | `babysit`, `ship` | Environments, deploy workflows, how to see a commit is live |
 | `.claude/agents/<topic>.md` + `docs/topics/<topic>.md` | `ask` | Topic experts and their briefs |
 | `.claude/handoffs/` (gitignored) | `handoff`, `catch-up` | Handoff notes between sessions |
 
