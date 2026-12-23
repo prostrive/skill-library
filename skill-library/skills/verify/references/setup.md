@@ -12,7 +12,7 @@ Answer these from the code. Ask the dev only what you cannot observe, following 
 - **Observe:** what evidence can you capture? Screenshots, ARIA snapshots, traces, console and network errors, terminal transcripts, response bodies, logs, exit codes, database rows.
 - **Isolate:** can two instances run side by side (ports, data dirs, browser sessions)? Which services are shared and cannot run twice, for example an auth server or a database? Write both in verify.md.
 - **Live keys:** which env vars connect the app to real outside services: payments, email, SMS, webhooks, AI APIs, invoicing? List them. Section 3 blanks them.
-- **Remote environments:** does the project have a staging or preview environment? Find its URLs in the deploy config, env templates or docs. Ask the dev what an agent may write there.
+- **Remote environments:** does the project have a staging or preview environment? See Staging in section 2.
 
 If the checkout does not build or start, fix that first or report it exactly. A verify.md written against a broken base teaches wrong steps.
 
@@ -44,13 +44,7 @@ A helper script that verify.md uses is executable, lives in the repo, and verify
 
 ### Staging
 
-Add this part only when the project has a staging or preview environment. It lets a person without a local stack, for example a PM, run `/verify sweep staging`.
-
-- List the URL of each app and a read-only Doctor for it, for example the health URL and each login page answering 200.
-- Write the write policy in plain words. The default is read-only: no orders, bookings, sign-ups, messages or payments. A step that writes stays not checked on staging.
-- Writes are allowed only when the project has dedicated staging test accounts and the dev wrote down which test data is allowed. List those accounts and that data here, never their passwords. Passwords come from the env.
-- Use a session name of its own for staging, never the local one.
-- Never run reset, seed or cleanup commands against staging.
+When the project has a staging or preview environment, write this part with [setup-staging.md](setup-staging.md). Keep a Staging part that `/setup-repo` wrote. It lets a person without a local stack, for example a PM, run `/verify sweep staging`, and it lets `/ship` test a deployed change.
 
 ## 3. Write a driver when the app needs one
 

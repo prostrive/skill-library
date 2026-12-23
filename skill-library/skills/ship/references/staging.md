@@ -2,7 +2,7 @@
 
 Two moments: prove access before you build, and check the change after the deploy.
 
-Read how to reach staging from the Staging part of `docs/agents/verify.md`, from "Checks after the deploy" in `docs/agents/deploy.md`, and from the docs those two name. When `verify.md` has no Staging part, look in the project's tester docs, and say in the report that the part is missing. Passwords come from where those docs say. Never print one, and never write one into a ticket, PR or report.
+Read how to reach staging from the Staging part of `docs/agents/verify.md`, from "Checks after the deploy" in `docs/agents/deploy.md`, and from the docs those two name. When `verify.md` has no Staging part, look in the project's tester docs, and say in the report that `/verify setup staging` adds it. Passwords come from where those docs say. Never print one, and never write one into a ticket, PR or report.
 
 ## Before you build: prove access
 
