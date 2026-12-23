@@ -2,7 +2,7 @@
 
 The base skills for Prostrive projects, as one Claude Code plugin. It replaces `superpowers-lite`.
 
-Most skills are reworked from [mattpocock/skills](https://github.com/mattpocock/skills) and [backnotprop/pstack](https://github.com/backnotprop/pstack). See `THIRD_PARTY_NOTICES.md`.
+Most skills are reworked from [mattpocock/skills](https://github.com/mattpocock/skills), [backnotprop/pstack](https://github.com/backnotprop/pstack) and [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). See `THIRD_PARTY_NOTICES.md`.
 
 What it does not do: no startup hook, no lane question, no forced plan or spec docs. Nothing loads before your first message except the one-line skill descriptions.
 
@@ -50,6 +50,7 @@ Slash-only skills run only when you type `/name`. Auto skills also load by thems
 | `babysit` | slash-only | Drives PRs to merge-ready (conflicts, review comments, CI); with `land`, merges them one at a time and follows the deploy |
 | `ship` | slash-only | Takes a ticket or spec to staging with the other skills and tests it there before QA does. Sorts first and sends back tickets that need a decision. `check` only sorts |
 | `verify` | auto | Drives the real app to prove a change works before it is called done |
+| `accessibility` | auto | Checks a page or flow against WCAG 2.2 AA in the real app; with `fix`, repairs what fails |
 | `diagnose` | auto | Finds the root cause of a bug, error or failing test |
 | `implement` | auto | Builds a ticket test-first |
 | `spec` | auto | Turns the conversation into a spec and tickets in the tracker |
