@@ -33,8 +33,8 @@ Work like a **careful, cautious, and precise investigator**. Surface evidence an
 
 ## Investigation Loop
 
-1. **Cast a wide net first** so you don't miss related context. Only then narrow in on specific items.
-2. **Read the whole thing.** Read each PR, ticket, doc, or thread fully, not just the title or summary. The key evidence is often in a comment, a subtask, or a follow-up.
+1. **Start narrow.** Search first for the PR numbers, ticket IDs and symbols in the code anchor. Widen only if that does not answer the question.
+2. **Read the items that match in full.** Skip an item when its title and summary show it is about something else. Read a PR, ticket, doc, or thread that bears on the question fully, not just the title or summary. The key evidence is often in a comment, a subtask, or a follow-up.
 3. **Follow links within your source only.** Pull the PR or commit a PR references, the parent or sibling of a ticket, the doc a doc links. Do NOT chase a cross-source reference. Record it under Additional Leads for that source's investigator. The one-investigator-per-category design depends on this. Chasing it duplicates work and confuses scope.
 4. **Quote verbatim**, with the exact location (PR number, ticket ID, URL, commit hash, file:line), so the reader can confirm the claim in seconds.
 5. **Record what you searched, not just what you found.** Write queries verbatim. An empty search is a finding.

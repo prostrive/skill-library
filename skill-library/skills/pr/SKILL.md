@@ -80,6 +80,8 @@ Show that the change works, before and after. The reviewer reads this section fi
 - Execution evidence is next: the test that failed and now passes, or command output.
 - Copy the two lists from the last `verify` report: what it checked in the running app and what it could not check. No `verify` run yet: run it first.
 
+When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list.
+
 ## Read yourself
 
 List the changed files that match the "Read yourself" paths in `docs/agents/review.md`, each with its reason. No file matches: write "nothing beyond the evidence". This tells the human reviewer where to read the code line by line.
