@@ -70,6 +70,7 @@ Slash-only skills run only when you type `/name`. Auto skills also load by thems
 | `no-comments` | auto | Removes comments that only say what the code does |
 | `wizard` | auto | Writes a step-by-step script for steps only a person can do |
 | `ask` | auto | Lists, asks and creates topic experts for the repo |
+| `video-feedback` | auto | Turns a screen recording with spoken feedback into a list with screenshots, then into tickets. Needs T3 Code, Codex with GPT-6.3 Astra, and `ffmpeg` |
 
 ## Hooks
 
