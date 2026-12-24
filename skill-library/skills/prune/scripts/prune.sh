@@ -79,10 +79,11 @@ while read -r repo; do
     /^worktree / { path = substr($0, 10); branch = ""; locked = 0 }
     /^branch / { branch = substr($0, 8) }
     /^locked/ { locked = 1 }
-    /^$/ { if (path != "") print path "\t" branch "\t" locked; path = "" }
-    END { if (path != "") print path "\t" branch "\t" locked }
+    /^$/ { if (path != "") print path "\t" (branch == "" ? "-" : branch) "\t" locked; path = "" }
+    END { if (path != "") print path "\t" (branch == "" ? "-" : branch) "\t" locked }
   ' | tail -n +2 | while IFS="$(printf '\t')" read -r path branch locked; do
     branch="${branch#refs/heads/}"
+    [ "$branch" = "-" ] && branch=""
     [ -d "$path" ] || continue
     reason=""
     if [ "$locked" = "1" ]; then
