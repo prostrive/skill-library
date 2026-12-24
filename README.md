@@ -70,6 +70,16 @@ Slash-only skills run only when you type `/name`. Auto skills also load by thems
 | `wizard` | auto | Writes a step-by-step script for steps only a person can do |
 | `ask` | auto | Lists, asks and creates topic experts for the repo |
 
+## Hooks
+
+One hook ships with the plugin: `hooks/heavy-slots.sh`. It stops parallel agents from flattening the machine when they all run tests at once.
+
+- Before a Bash call that runs tests, a typecheck or a build (jest, vitest, pytest, tsc, `pnpm test`, `cargo build` and similar), it waits for one of 2 slots shared by every session on the machine. It frees the slot when the call ends.
+- It adds `--maxWorkers` to a bare jest or vitest call that sets no worker count: the cores minus 2, split over the slots.
+- It does not approve anything. Permission prompts work as before.
+
+Settings, as environment variables: `HEAVY_SLOTS` (default 2, `0` turns it off), `HEAVY_MAX_WAIT_SECONDS` (default 1500, then the call runs anyway), `HEAVY_LEASE_SECONDS` (default 3600, after which a slot from a call that never ended is taken back).
+
 ## Extend it in a project
 
 A project adds files that the base skills read: `AGENTS.md`, `GLOSSARY.md`, `docs/agents/*.md`, `features/` and topic experts. The table in `CLAUDE.md` lists each file and the skills that read it. A project can also add its own skills in `.claude/skills/`. It never edits a base skill.

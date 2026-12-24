@@ -8,6 +8,7 @@ A Claude Code plugin marketplace with one plugin, `skill-library`: the base skil
 - `skill-library/.claude-plugin/plugin.json`: the plugin manifest. Bump `version` (0.x) in every PR that changes a skill.
 - `skill-library/skills/<name>/SKILL.md`: one folder per skill. Long detail goes in `skill-library/skills/<name>/references/*.md`.
 - `skill-library/agents/*.md`: subagents that skills start.
+- `skill-library/hooks/hooks.json`: plugin hooks. Each one is listed in the README under Hooks.
 - `scripts/check-skills.sh`: the CI check. Run it before you open a PR.
 - `scripts/mine-transcripts.py`: reads a dev's local Claude Code transcripts and counts skill use and friction. Used to decide the pilot questions.
 
