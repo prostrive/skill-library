@@ -49,6 +49,7 @@ Slash-only skills run only when you type `/name`. Auto skills also load by thems
 | `reflect` | slash-only | Reviews the session and turns each lesson into an edit of a skill |
 | `babysit` | slash-only | Drives PRs to merge-ready (conflicts, review comments, CI); with `land`, merges them one at a time and follows the deploy |
 | `ship` | slash-only | Takes a ticket or spec to staging with the other skills and tests it there before QA does. Sorts first and sends back tickets that need a decision. `check` only sorts |
+| `prune` | slash-only | Removes idle worktrees, the Docker stacks they leave behind, and old Docker images and build cache. Previews first; can run daily |
 | `verify` | auto | Drives the real app to prove a change works before it is called done |
 | `diagnose` | auto | Finds the root cause of a bug, error or failing test |
 | `implement` | auto | Builds a ticket test-first |
