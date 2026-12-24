@@ -42,4 +42,4 @@ One row per ticket, Run first:
 
 Below the table, per ticket that is not Run: the exact questions for Ask first, what is missing and who can supply it for Not ready, or the PR or code that did it for Already done. For a failed check 9, name the criterion and the login, data or write permission it needs.
 
-End with one line: how many can run, and the reason that held back the most tickets. When that reason is a missing project file, name the command that creates it: `/verify setup` or `/setup-repo`. When it is a missing fact, such as where a staging access code is kept, name the file and the line to add.
+End with one line: how many can run, and the reason that held back the most tickets. When that reason is a missing project file, name the command that creates it: `/verify setup` or `/setup-repo`. When it is a missing fact about staging, such as where the access code is kept, name the fact and `/verify setup staging`.

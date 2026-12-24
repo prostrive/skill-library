@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 # Set up a repo
 
-Write the files the other skills read. Detect every fact you can from the repo. Ask the dev only for facts you cannot detect, in one `AskUserQuestion` round of up to 4 questions.
+Write the files the other skills read. Detect every fact you can from the repo. Ask the dev only for facts you cannot detect, in at most two `AskUserQuestion` rounds of up to 4 questions: one about the repo, one about the test environment.
 
 ## 1. Read the repo
 
@@ -31,7 +31,11 @@ Typical gaps: the issue tracker and its team key, the domain words, rules that l
 
 Default tracker: Linear. Propose GitHub Issues only when the repo has no Linear branch names and uses GitHub Issues.
 
-## 3. Write the files
+## 3. Ask where an agent can test
+
+An agent needs an environment it can reach, sign in to and test on. Without one, `/ship` cannot check a change after the deploy. Follow sections 1 and 2 of [setup-staging.md](../verify/references/setup-staging.md): find the environment, then ask about the access, the accounts and the allowed writes. Skip this for a repo with nothing to deploy, such as a library.
+
+## 4. Write the files
 
 Show the dev a short list of the files you will write or change. Then write them. Edit a file that exists in place. Keep every line the dev wrote that you did not replace.
 
@@ -42,7 +46,7 @@ Show the dev a short list of the files you will write or change. Then write them
    - Mark each gap as `TODO(setup-repo): <what is missing>`, so the dev can find it.
 2. **`CLAUDE.md`**: first line `@AGENTS.md`. Then one short section that points to `docs/agents/verify.md` for how to check a change in the running app. If `CLAUDE.md` holds conventions already, move them into `AGENTS.md` and leave the pointer.
 3. **`docs/agents/tracker.md`** from [references/tracker-linear.md](references/tracker-linear.md) or [references/tracker-github.md](references/tracker-github.md). Fill in the team, the statuses and the labels. For Linear, read them with the Linear MCP if it is connected.
-4. **`docs/agents/verify.md`**: a stub with the title "How to check a change in the running app" and one line: `Not set up yet. Run /verify setup.` Skip it if the file exists.
+4. **`docs/agents/verify.md`**: a stub with the title "How to check a change in the running app" and one line: `Local app: not set up yet. Run /verify setup.` Skip the stub if the file exists. Then add the Staging part from the answers, and prove it, with sections 3 and 4 of [setup-staging.md](../verify/references/setup-staging.md).
 5. **`GLOSSARY.md`**: create it only if it is missing. Use the format in the `domain-modeling` skill. Add the domain words you found in the code and the answers, each with an `_Avoid_` line when the code uses two words for one thing.
 6. **`.gitignore`**: add `.claude/handoffs/` if it is not there.
 7. **`docs/agents/review.md`**: create it only if it is missing, from the format in the `review` skill (`references/review-md.md`). Fill "Read yourself" with the real paths of the CI config, the migrations and the auth or permission code. Add other paths only when the dev names them. Delete a line the repo does not have.
@@ -66,6 +70,6 @@ A dev who opens the repo then gets a prompt to install the plugin.
 
 **Done when** each of the 9 items is written or was already correct, and `.claude/settings.json` parses as JSON.
 
-## 4. Report
+## 5. Report
 
-List the files you wrote and the `TODO(setup-repo)` gaps that remain. Name the next steps that apply: `/verify setup` for the app check, `/git-guardrails` for the git hook, `/setup-pre-commit` for commit checks.
+List the files you wrote and the `TODO(setup-repo)` gaps that remain. Say which roles can sign in to the test environment, and which cannot and why. Name the next steps that apply: `/verify setup` for the app check, `/git-guardrails` for the git hook, `/setup-pre-commit` for commit checks.

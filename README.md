@@ -40,7 +40,7 @@ Slash-only skills run only when you type `/name`. Auto skills also load by thems
 |---|---|---|
 | `grill` | slash-only | Asks you questions about a plan until every decision is made |
 | `triage` | slash-only | Moves tickets through triage and asks about unclear ones before it writes a brief |
-| `setup-repo` | slash-only | Writes `AGENTS.md`, the glossary and the `docs/agents/` files for a repo |
+| `setup-repo` | slash-only | Writes `AGENTS.md`, the glossary and the `docs/agents/` files for a repo, and asks where an agent can test a deployed change |
 | `git-guardrails` | slash-only | Adds a hook that blocks push, `reset --hard`, `clean` and `branch -D` |
 | `setup-pre-commit` | slash-only | Sets up pre-commit hooks for format, types and tests |
 | `catch-up` | slash-only | Tells you what is next and what waits on you, in plain words |
