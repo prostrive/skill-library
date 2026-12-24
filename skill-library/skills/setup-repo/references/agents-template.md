@@ -17,6 +17,7 @@ This repo uses the skill-library plugin. Load the matching skill before you star
 - How code works, or where new code belongs: `how`. Why code or a decision is the way it is: `why`.
 - Building a ticket or spec: `implement`. Turning a plan into tickets: `spec`.
 - Before you say an app change is done: `verify`.
+- An accessibility check, or a keyboard or screen reader problem: `accessibility`.
 - Reviewing a PR or diff: `review`. Writing a PR body: `pr`.
 - A question about a topic that has an expert in `.claude/agents/`: `ask`.
 
