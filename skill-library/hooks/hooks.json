@@ -1,0 +1,41 @@
+{
+  "description": "Lets at most 2 test, typecheck and build commands run at once on the machine, across all sessions, and caps jest and vitest workers. Set HEAVY_SLOTS=0 to turn it off.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/heavy-slots.sh\" acquire || true",
+            "timeout": 1800
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/heavy-slots.sh\" release || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/heavy-slots.sh\" release || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
