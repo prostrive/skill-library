@@ -19,7 +19,7 @@ A criterion that fails any of these cannot be tested on staging. Name it, and na
 ## After the deploy: check the change
 
 1. Confirm that the merged commit is live, the way `deploy.md` says. Testing the old version proves nothing.
-2. Drive every acceptance criterion the way a user does, with the fail conditions of the `verify` skill. The local run does not count here.
+2. Drive every `agent` point the way a user does, with the fail conditions of the `verify` skill. The local run does not count here.
 3. Try the refusals that matter: wrong role, no session, invalid input, an empty state.
 4. Check what sits next to the change: the list, detail page or total that shows the same data.
 5. Capture evidence per criterion. Follow the write policy, and remove test data only when the project docs say how.
@@ -28,7 +28,7 @@ A criterion that fails on staging is a stop, also when it passed locally. Check 
 
 ## Hand over to the tester
 
-Post one comment on the ticket, in the format the project uses for its test note. Without one, use this:
+When `tracker.md` says the tester gets no comment, put the note in the PR instead. Otherwise post one comment on the ticket, in the format the project uses for its test note. Without one, use this:
 
 ```markdown
 Pre-checked on staging by AI, commit <short sha>.
@@ -38,6 +38,9 @@ Pre-checked on staging by AI, commit <short sha>.
 
 **Passed**
 - <criterion>: <what was seen>
+
+**Checked by a person**
+- <criterion>: <who, and what was seen>
 
 **Not checked**
 - <criterion>: <why>
