@@ -15,7 +15,7 @@ import sys
 
 SKILL_LIBRARY_SKILLS = {
     "grill", "triage", "setup-repo", "git-guardrails", "setup-pre-commit", "catch-up",
-    "wait-what", "handoff", "reflect", "verify", "diagnose", "implement", "spec", "review",
+    "where-are-we", "wait-what", "handoff", "reflect", "verify", "diagnose", "implement", "spec", "review",
     "pr", "research", "blast-radius", "correct", "why", "how", "domain-modeling",
     "writing-for-agents", "codebase-design", "improve-codebase-architecture", "statechart",
     "no-comments", "wizard", "ask",

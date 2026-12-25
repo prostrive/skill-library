@@ -44,6 +44,7 @@ Slash-only skills run only when you type `/name`. Auto skills also load by thems
 | `git-guardrails` | slash-only | Adds a hook that blocks push, `reset --hard`, `clean` and `branch -D` |
 | `setup-pre-commit` | slash-only | Sets up pre-commit hooks for format, types and tests |
 | `catch-up` | slash-only | Tells you what is next and what waits on you, in plain words |
+| `where-are-we` | slash-only | Reminds you what the session is about and where it got to, in under 120 words, when you stopped paying attention |
 | `wait-what` | slash-only | Says the last message again, with more context and plainer words |
 | `handoff` | slash-only | Writes a handoff note so a new session can continue the work |
 | `reflect` | slash-only | Reviews the session and turns each lesson into an edit of a skill |
